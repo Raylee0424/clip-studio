@@ -5,12 +5,16 @@ bundled local server (`app.py`, frozen with PyInstaller). ffmpeg and ffprobe shi
 the app downloads the official build on first launch and keeps it up to date by itself, so TikTok fixes reach users
 without a new Clip Studio release.
 
-| Platform | Installer | Auto-update file |
+| Platform | Installer (stable name, linked from the README) | Auto-update file |
 | --- | --- | --- |
-| macOS Apple Silicon | `Clip Studio_<version>_aarch64.dmg` | `Clip Studio.app.tar.gz` (+ `.sig`) |
-| macOS Intel | `Clip Studio_<version>_x64.dmg` | `Clip Studio.app.tar.gz` (+ `.sig`) |
-| Windows 10/11 (x64) | `Clip Studio_<version>_x64-setup.exe` | the same `-setup.exe` (+ `.sig`) |
-| Linux (x64) | `Clip Studio_<version>_amd64.AppImage` | the same `.AppImage` (+ `.sig`) |
+| macOS Apple Silicon | `Clip-Studio-Mac-Apple-Silicon.dmg` | `Clip.Studio_aarch64.app.tar.gz` (+ `.sig`) |
+| macOS Intel | `Clip-Studio-Mac-Intel.dmg` | `Clip.Studio_x64.app.tar.gz` (+ `.sig`) |
+| Windows 10/11 (x64) | `Clip-Studio-Windows-Setup.exe` | `Clip.Studio_<version>_x64-setup.exe` (+ `.sig`) |
+| Linux (x64) | `Clip-Studio-Linux.AppImage` | `Clip.Studio_<version>_amd64.AppImage` (+ `.sig`) |
+
+Each release also carries the same installers under Tauri's versioned names. The README links to
+`releases/latest/download/<stable name>`, which GitHub always resolves to the newest published release, so the
+stable names in `.github/workflows/release.yml` (the `asset` column of the build matrix) must not change.
 
 ## How updates reach users
 
@@ -43,8 +47,10 @@ is lost, existing installs can never update again: users would have to download 
    ```
 
 4. The **Release** workflow (`.github/workflows/release.yml`) runs the tests, builds all four installers on GitHub's
-   macOS, Windows and Linux machines, uploads them to a draft release with `latest.json`, and then publishes the
-   release. Installed copies see the update from that moment.
+   macOS, Windows and Linux machines, and uploads them to a draft release with `latest.json`. Then
+   `scripts/check_release.py` downloads every installer and checks that it is there, is not empty, is really a
+   DMG / NSIS installer / AppImage, and that `latest.json` has a signed update for every platform. Only then is the
+   release published. Installed copies and the README download links see it from that moment.
 5. Optional: edit the release notes on GitHub. The text of the release body is shown to users in the update
    dialog, so keep it short and plain.
 

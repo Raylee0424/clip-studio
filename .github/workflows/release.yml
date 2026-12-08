@@ -26,10 +26,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, name: macOS Apple Silicon }
-          - { os: macos-15-intel, name: macOS Intel }
-          - { os: windows-latest, name: Windows }
-          - { os: ubuntu-22.04, name: Linux }
+          # asset: the installer's stable name. README links use releases/latest/download/<asset>, so keep in sync.
+          - { os: macos-latest, name: macOS Apple Silicon, asset: Clip-Studio-Mac-Apple-Silicon.dmg }
+          - { os: macos-15-intel, name: macOS Intel, asset: Clip-Studio-Mac-Intel.dmg }
+          - { os: windows-latest, name: Windows, asset: Clip-Studio-Windows-Setup.exe }
+          - { os: ubuntu-22.04, name: Linux, asset: Clip-Studio-Linux.AppImage }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     env:
@@ -68,9 +69,33 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ steps.prep.outputs.tauri_args }}
+      - name: Attach the installer under its stable name
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bundle=src-tauri/target/release/bundle
+          case "${{ runner.os }}" in
+            macOS) src=$(ls "$bundle"/dmg/*.dmg) ;;
+            Windows) src=$(ls "$bundle"/nsis/*-setup.exe) ;;
+            Linux) src=$(ls "$bundle"/appimage/*.AppImage) ;;
+          esac
+          test -s "$src" || { echo "installer missing or empty: $src"; exit 1; }
+          cp "$src" "${{ matrix.asset }}"
+          gh release upload "${{ github.ref_name }}" "${{ matrix.asset }}" --clobber --repo "${{ github.repository }}"
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every installer and the update feed before anyone can see the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_release.py "${{ github.ref_name }}" "${{ github.repository }}"
 
   publish:
-    needs: build
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Publish the release (existing installs see the update from now on)

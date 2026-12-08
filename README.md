@@ -1,129 +1,104 @@
 # Clip Studio
 
-Clip Studio saves TikTok videos and photo slideshows to your computer. Copy a link in TikTok, paste it into
-Clip Studio, and press **Download**. It works on macOS, Windows and Linux, and keeps itself up to date.
+I made Clip Studio because I wanted a simple way to save TikTok videos and photo slideshows without going through
+sketchy download sites. You copy a link in TikTok, paste it in, and hit Download. It runs on Mac, Windows and Linux,
+and it updates itself.
 
 ![Clip Studio with three posts in the list](docs/images/02-list-previews.png)
-*Each link becomes a card with its picture, creator, length and status.*
-
-![Clip Studio in light mode](docs/images/06-light-mode.png)
-*Clip Studio follows your system's light or dark appearance.*
 
 ## Download
 
-Get the latest version from the [Releases page](https://github.com/Raylee0424/clip-studio/releases/latest):
+Pick the one for your computer. These links always point at the newest version.
 
-| Your computer | File to download |
+| Your computer | Download |
 | --- | --- |
-| Mac with Apple chip (M1 or newer) | `Clip Studio_<version>_aarch64.dmg` |
-| Mac with Intel chip | `Clip Studio_<version>_x64.dmg` |
-| Windows 10 or 11 | `Clip Studio_<version>_x64-setup.exe` |
-| Linux | `Clip Studio_<version>_amd64.AppImage` |
+| Mac with an Apple chip (M1 or newer) | [Clip-Studio-Mac-Apple-Silicon.dmg](https://github.com/Raylee0424/clip-studio/releases/latest/download/Clip-Studio-Mac-Apple-Silicon.dmg) |
+| Mac with an Intel chip | [Clip-Studio-Mac-Intel.dmg](https://github.com/Raylee0424/clip-studio/releases/latest/download/Clip-Studio-Mac-Intel.dmg) |
+| Windows 10 or 11 | [Clip-Studio-Windows-Setup.exe](https://github.com/Raylee0424/clip-studio/releases/latest/download/Clip-Studio-Windows-Setup.exe) |
+| Linux | [Clip-Studio-Linux.AppImage](https://github.com/Raylee0424/clip-studio/releases/latest/download/Clip-Studio-Linux.AppImage) |
 
-Not sure which Mac you have? Open the Apple menu → **About This Mac** and look at **Chip** or **Processor**.
+If you don't know which Mac you have, open the Apple menu, choose About This Mac, and look at the line that says
+Chip or Processor. Older versions and release notes are on the
+[releases page](https://github.com/Raylee0424/clip-studio/releases).
 
-### Install
+On a Mac, open the .dmg and drag Clip Studio into Applications. On Windows, run the setup file and click through it;
+you'll find Clip Studio in the Start menu afterwards (and on your desktop, if you leave that box ticked). On Linux,
+make the AppImage executable (right-click, Properties, Allow executing, or `chmod +x Clip-Studio-Linux.AppImage`)
+and double-click it.
 
-- **Mac:** open the `.dmg` and drag **Clip Studio** onto the **Applications** folder. Then open it from
-  Applications or Launchpad.
-- **Windows:** run the `-setup.exe` file and follow the steps. Clip Studio appears in the Start menu, and on the
-  desktop if you leave that option ticked.
-- **Linux:** make the `.AppImage` file executable (right-click → Properties → Allow executing, or
-  `chmod +x Clip*.AppImage`) and double-click it.
+The very first time it opens, Clip Studio takes a few seconds to set itself up, so you'll need to be online.
 
-The first time Clip Studio opens, it spends a few seconds getting ready. It needs an internet connection for that.
+### "Apple could not verify..." / "Windows protected your PC"
 
-> **If your computer warns you the first time you open it:** until the app is signed (see
-> [RELEASING.md](RELEASING.md#code-signing)), macOS says Apple can't check it for malware and Windows shows
-> "Windows protected your PC".
-> On a Mac, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Clip Studio.
-> On Windows, click **More info**, then **Run anyway**.
+The app isn't code-signed yet, so your computer will be suspicious of it the first time. That's expected. On a Mac,
+go to System Settings > Privacy & Security, scroll down, and click Open Anyway next to Clip Studio. On Windows,
+click More info, then Run anyway. You only have to do this once.
 
-### Updates
+### Updates and uninstalling
 
-Clip Studio checks for a new version when it starts and every few hours. When one is available it asks
-"Install it now?". Click **Install and restart** and it updates itself. On a Mac you can also choose
-**Clip Studio → Check for Updates…** from the menu bar.
+Clip Studio checks for a new version when it starts and every few hours after that. If there is one, it asks
+whether to install it; click Install and restart and you're done. On a Mac you can also check by hand from the menu
+bar: Clip Studio > Check for Updates.
 
-### Uninstall
+To uninstall on a Mac, quit it and drag it from Applications to the Trash. On Windows, go to Settings > Apps >
+Installed apps > Clip Studio > Uninstall. On Linux, just delete the AppImage. Anything you downloaded stays where
+it is. If you want the settings gone too, delete `~/Library/Application Support/Clip Studio` (Mac),
+`%APPDATA%\Clip Studio` (Windows) or `~/.config/clip-studio` (Linux).
 
-- **Mac:** quit Clip Studio and drag it from Applications to the Trash.
-- **Windows:** **Settings → Apps → Installed apps → Clip Studio → Uninstall**.
-- **Linux:** delete the `.AppImage` file.
+## Using it
 
-Your downloaded videos are never removed. To also remove Clip Studio's settings, delete its data folder:
-`~/Library/Application Support/Clip Studio` (Mac), `%APPDATA%\Clip Studio` (Windows) or `~/.config/clip-studio`
-(Linux).
-
-## How to use it
-
-1. In TikTok, tap **Share**, then **Copy link**.
-2. Paste the link into Clip Studio. You can paste many links at once, even mixed into other text.
-3. Press **Download** (or ⌘↵ on a Mac, Ctrl+Enter on Windows and Linux).
-
-Videos are saved to the **Clip Studio** folder inside your **Downloads** folder. Press **Show in Finder** (Mac) or
-**Show in folder** on a finished item to see the file, or **Open download folder** at the top.
+In TikTok, tap Share and then Copy link. Paste that into Clip Studio and press Download (or ⌘↵ on a Mac, Ctrl+Enter
+everywhere else). You can paste a whole pile of links at once, even if they're buried in other text; it picks out
+the TikTok ones and skips anything it has already seen, even when the same post shows up as a different kind of
+link.
 
 ![Pasting several links into the link box](docs/images/01-paste-links.png)
-*Paste one link or a whole block of text. Clip Studio finds every TikTok link in it.*
 
-![Empty list with a short how-to guide](docs/images/09-empty-list.png)
-*Before your first download, the list explains the three steps.*
+Files go into a Clip Studio folder inside Downloads. Show in Finder (Mac) or Show in folder (Windows and Linux)
+on a finished item takes you straight to the file, and there's an Open download folder button at the top.
 
-What else it does:
+Some other things it handles:
 
-- **Photo slideshows** are saved as a folder of numbered photos in slide order, with the post's sound when TikTok
-  provides it. If a photo fails, the item says which ones; **Try again** fetches only those.
-- **Previews.** Each link gets a card with its picture, caption, creator, length and whether the saved copy will
-  have the TikTok watermark. Choose **Preview first** to check the previews before anything downloads.
-- **Repeats** are skipped, even when the same post comes in a different link form.
-- **Your list.** Select one, several or all items to remove them, or clear the whole list. Removing an item never
-  deletes a file you already saved.
-- **Sound only.** In Settings, choose to save just the sound as MP3 or M4A.
-- **Clear messages** when something goes wrong: private or deleted posts, no internet connection, a full disk, or a
-  download folder that can't be written to. One bad link never stops the others.
-
-![Two cards selected](docs/images/03-select-cards.png)
-*Select items to remove several at once.*
-
-![Confirmation before clearing the list](docs/images/04-clear-list-confirm.png)
-*Clearing the list asks first. Files you already saved stay in your folder.*
+- Photo slideshows get saved as a folder of numbered photos in slide order, plus the post's sound when TikTok
+  provides it. If a photo fails, the item tells you which one, and Try again only fetches the missing ones.
+- Every link gets a preview card with the picture, caption, creator, length, and whether your copy will have the
+  TikTok watermark. If you'd rather look before anything downloads, switch to Preview first.
+- In Settings you can save just the sound, as MP3 or M4A.
+- You can select one, a few, or all items and remove them, or clear the whole list. Removing an item never deletes
+  a file you already saved.
+- When something goes wrong (a private or deleted post, no internet, a full disk, a folder it can't write to) you
+  get a plain explanation on that item, and the rest of your list keeps going.
 
 ![Settings panel](docs/images/05-settings.png)
-*Settings use plain language; technical options are tucked away under Advanced.*
 
-![First-run setup banner](docs/images/08-first-run-setup.png)
-*On first launch Clip Studio sets itself up. You can paste links meanwhile.*
+It follows your system's light or dark mode and text size, and it works fine with just a keyboard (Tab, Enter,
+Space, Escape). It also announces progress to screen readers and respects high-contrast and reduced-motion
+settings.
 
-![Clip Studio in a narrow window](docs/images/07-narrow-window.png)
-*In a narrow window the cards become compact rows.*
+![Clip Studio in light mode](docs/images/06-light-mode.png)
 
-### Accessibility
+## When something doesn't work
 
-Clip Studio follows your system's light or dark appearance and text size, works with the keyboard alone (Tab,
-Enter, Space, Escape), announces progress to screen readers, and supports high-contrast modes and reduced motion.
+If every download suddenly fails, TikTok probably changed something. Clip Studio updates its downloader once a day
+on its own, so quitting and reopening the app usually fixes it right away.
 
-## Troubleshooting
+If a post says it's private or needs you to sign in, open Settings > Advanced, pick your browser under "Use my
+browser's sign-in when trying again", and press Try again.
 
-- **Every download fails.** TikTok changes often. Clip Studio updates its downloader by itself once a day; quit and
-  reopen Clip Studio to update it right away.
-- **"This post is private" or "needs sign-in".** Open **Settings → Advanced**, choose your browser under **Use my
-  browser's sign-in when trying again**, and press **Try again**.
-- **Something else went wrong.** The app keeps a log you can attach to a bug report:
-  `~/Library/Application Support/Clip Studio/logs/clip-studio.log` (Mac), `%APPDATA%\Clip Studio\logs` (Windows) or
-  `~/.config/clip-studio/logs` (Linux).
+For anything else, the log file is the most useful thing to attach to a bug report. It lives at
+`~/Library/Application Support/Clip Studio/logs/clip-studio.log` on a Mac, in `%APPDATA%\Clip Studio\logs` on
+Windows, and in `~/.config/clip-studio/logs` on Linux.
 
 ## For developers
 
-Clip Studio is a small Python server (`app.py`, standard library only) with a single-page interface (`index.html`),
-wrapped in a [Tauri 2](https://tauri.app) desktop shell (`src-tauri/`). The shell starts the server on a free local
-port, shows its page in a native window, and installs updates. ffmpeg ships inside the app; the
-[yt-dlp](https://github.com/yt-dlp/yt-dlp) downloader is fetched on first launch, checked against its published
-checksums, and kept up to date in the app's data folder.
+Under the hood it's a small Python server (`app.py`, standard library only) and a single-page interface
+(`index.html`), wrapped in a [Tauri 2](https://tauri.app) shell (`src-tauri/`). The shell starts the server on a
+free local port, shows its page in a native window, and handles updates. ffmpeg ships inside the app. The
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) downloader doesn't: the app fetches it on first launch, checks it
+against the published checksums, and keeps it up to date in its data folder.
 
-### Run from source
-
-Requirements: Python 3.10+, plus `yt-dlp` and `ffmpeg` on your `PATH` (for example `brew install yt-dlp ffmpeg`).
+To run it from source you need Python 3.10 or newer, with `yt-dlp` and `ffmpeg` on your `PATH`
+(`brew install yt-dlp ffmpeg` on a Mac).
 
 ```bash
 git clone https://github.com/Raylee0424/clip-studio.git
@@ -132,10 +107,10 @@ python3 test_app.py
 python3 app.py
 ```
 
-`test_app.py` prints `all checks passed`. Then open http://127.0.0.1:8765 in your browser and stop the server
-with Ctrl+C.
+The tests should print `all checks passed`. Then open http://127.0.0.1:8765 in a browser, and stop the server with
+Ctrl+C when you're done. A few options, mostly for the desktop shell and for debugging:
 
-| Option | Meaning |
+| Option | What it does |
 | --- | --- |
 | `--port N` | Listen on another port (default 8765) |
 | `--exit-with-stdin` | Stop when standard input closes (the desktop shell uses this) |
@@ -144,28 +119,22 @@ with Ctrl+C.
 | `CLIP_STUDIO_DATA` | Use another data folder (settings, downloader, logs) |
 | `CLIP_STUDIO_DEBUG=1` | Log every request to the log file |
 
-### Build the installers
+`test_app.py` runs offline in a few seconds. It covers link parsing, the download queue, installing the
+downloader, error messages, settings, every API endpoint with good and bad input, and Windows and Linux path
+handling. `check_live.py` and `check_slideshow.py` download real posts into a temp folder, so they need a
+connection.
+
+To build the installer for the machine you're on, you also need Node.js 20+ and Rust:
 
 ```bash
 npm ci
 npm run build
 ```
 
-This builds the installer for the computer you run it on, into `src-tauri/target/release/bundle/`. It needs Node.js
-20+ and Rust as well (see [RELEASING.md](RELEASING.md#build-locally)). Releases for all platforms are built by
-GitHub Actions; see [RELEASING.md](RELEASING.md) for publishing a version, auto-update, and code signing.
+It ends up in `src-tauri/target/release/bundle/`. The real releases for all four platforms come from GitHub
+Actions when I push a version tag. [RELEASING.md](RELEASING.md) has the details, including code signing.
 
-### Tests
-
-```bash
-python3 test_app.py
-```
-
-Runs offline in a few seconds and covers link parsing, the download queue, the managed downloader install, error
-messages, settings, every API endpoint with good and bad input, and Windows and Linux path handling. Two live
-checks download real posts into a temporary folder: `python3 check_live.py` and `python3 check_slideshow.py`.
-
-### Project structure
+Where things are:
 
 ```
 app.py              Server: TikTok link handling, downloader management, slideshow downloader, queue, API
@@ -174,6 +143,7 @@ assets/             Logo and app icon (SVG)
 src-tauri/          Desktop shell (Rust): starts the server, window, updates, app icons, bundle settings
 shell/              Start-up screen shown while the server starts
 scripts/build.py    One-command build: freezes the server, fetches ffmpeg, runs the Tauri bundler
+scripts/check_release.py  Checks a release's installers and update feed before it goes public
 .github/workflows/  Release workflow for macOS, Windows and Linux
 test_app.py         Offline tests
 check_live.py       Live check: real TikTok videos
@@ -181,12 +151,10 @@ check_slideshow.py  Live check: real TikTok photo slideshows
 docs/images/        Screenshots used in this README
 ```
 
-## Disclaimer
+## The fine print
 
-Clip Studio is not affiliated with TikTok. Only download content you own or have permission to use, and respect
-creators' rights.
+Clip Studio has nothing to do with TikTok. Please only download stuff you made or have permission to use, and
+give creators credit.
 
-## License
-
-This project has no license. The code is visible here, but copyright law's default applies: no one may copy,
-modify or redistribute it without the author's permission.
+There's no license on this project. You can read the code, but by default copyright law means nobody can copy,
+change or redistribute it without my permission.
