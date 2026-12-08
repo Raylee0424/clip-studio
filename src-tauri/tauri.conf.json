@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Clip Studio",
+  "version": "../package.json",
+  "identifier": "io.github.raylee0424.clipstudio",
+  "build": { "frontendDist": "../shell" },
+  "app": {
+    "windows": [],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis", "appimage"],
+    "createUpdaterArtifacts": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "externalBin": ["binaries/clip-studio-server", "binaries/ffmpeg", "binaries/ffprobe"],
+    "category": "Video",
+    "shortDescription": "Save TikTok videos and photo slideshows",
+    "longDescription": "Clip Studio saves TikTok videos and photo slideshows to your computer. Paste links, check the previews, and download.",
+    "copyright": "Copyright © 2026 Clip Studio. All rights reserved.",
+    "publisher": "Clip Studio",
+    "macOS": { "minimumSystemVersion": "10.15", "signingIdentity": "-", "hardenedRuntime": true, "entitlements": "Entitlements.plist" },
+    "windows": {
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": false, "installerIcon": "icons/icon.ico" },
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true }
+    },
+    "linux": { "appimage": { "bundleMediaFramework": false } }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhFRDhGMjZBODQ1MDdFMkYKUldRdmZsQ0VhdkxZamp1eEI5YldIajNOOVFDTmtNQjgwcWQrVkxqQUpvT3FHZ2J3QUlpcG1kRWkK",
+      "endpoints": ["https://github.com/Raylee0424/clip-studio/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

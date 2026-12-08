@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip Studio</title>
+<style>
+  :root { color-scheme: light dark; --bg: #0f0d1a; --fg: #f4f2ff; --muted: #b9b4d6; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f7f6fb; --fg: #1a1730; --muted: #55507a; } }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: var(--bg); color: var(--fg);
+         font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  main { text-align: center; padding: 2rem; max-width: 30rem; }
+  img { width: 88px; height: 88px; }
+  h1 { font-size: 1.5rem; margin: 1rem 0 .25rem; }
+  p { color: var(--muted); margin: .25rem 0; }
+  .spin { width: 28px; height: 28px; margin: 1.25rem auto 0; border-radius: 50%;
+          border: 3px solid rgba(123, 92, 255, .25); border-top-color: #7B5CFF; animation: s 0.9s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+  #error { display: none; margin-top: 1.25rem; padding: 1rem; border-radius: 12px; border: 1px solid #e5484d;
+           background: rgba(229, 72, 77, .1); color: var(--fg); text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.svg" alt="">
+  <h1>Clip Studio</h1>
+  <p id="status" role="status">Starting…</p>
+  <div class="spin" id="spin" aria-hidden="true"></div>
+  <div id="error" role="alert"></div>
+</main>
+<script>
+  window.showError = (msg) => {
+    document.getElementById("spin").style.display = "none";
+    document.getElementById("status").textContent = "Clip Studio couldn't start.";
+    const e = document.getElementById("error");
+    e.textContent = msg + " Please quit and open Clip Studio again. If this keeps happening, reinstall the app.";
+    e.style.display = "block";
+  };
+</script>
+</body>
+</html>

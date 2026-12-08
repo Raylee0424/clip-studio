@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The window shows the local server's page, which never calls into the shell.",
+  "windows": ["main"],
+  "permissions": []
+}

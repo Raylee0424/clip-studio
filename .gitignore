@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local settings and secrets
+settings.json
+.env
+
+# Build output (build_app.sh writes the bundle outside the repo, but keep stray copies out)
+*.app/
+
+# Partial downloads and yt-dlp page dumps from debugging
+*.part
+*.dump
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Build output
+node_modules/
+build/
+vendor/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/

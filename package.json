@@ -1,0 +1,13 @@
+{
+  "name": "clip-studio",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Save TikTok videos and photo slideshows to your computer",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "python3 scripts/build.py"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
