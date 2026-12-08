@@ -1,7 +1,7 @@
 {
   "name": "clip-studio",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Save TikTok videos and photo slideshows to your computer",
   "scripts": {
     "tauri": "tauri",

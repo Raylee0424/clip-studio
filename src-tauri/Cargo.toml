@@ -1,6 +1,6 @@
 [package]
 name = "clip-studio"
-version = "2.0.0"
+version = "2.0.1"
 description = "Save TikTok videos and photo slideshows to your computer"
 edition = "2021"
 publish = false

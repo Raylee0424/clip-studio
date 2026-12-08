@@ -20,8 +20,26 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python test_app.py
 
-  build:
+  create-release:
     needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.draft.outputs.id }}
+    steps:
+      # One draft release for all four builds to upload into, so parallel jobs don't each create their own.
+      - name: Create the draft release
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ github.ref_name }}"
+          notes="Clip Studio ${tag#v}. Download the installer for your computer below: the .dmg files are for Mac (Apple Silicon or Intel), the -Setup.exe is for Windows 10 and 11, and the .AppImage is for Linux. If you already have Clip Studio, it will offer this update by itself."
+          gh release create "$tag" --repo "${{ github.repository }}" --draft --title "Clip Studio ${tag#v}" --notes "$notes" --verify-tag
+          id=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name == \"$tag\") | .id" | head -1)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: create-release
     strategy:
       fail-fast: false
       matrix:
@@ -74,12 +92,10 @@ jobs:
         id: prep
         run: python scripts/build.py --no-bundle
       - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: Clip Studio ${{ github.ref_name }}
-          releaseBody: See the assets below to download Clip Studio. Existing installs update themselves.
-          releaseDraft: true
-          prerelease: false
+          releaseId: ${{ needs.create-release.outputs.id }}
           args: ${{ steps.prep.outputs.tauri_args }}
       - name: Attach the installer under its stable name
         shell: bash
